@@ -6,7 +6,48 @@ info:
 servers:
   - url: http://localhost:8088/api
 paths:
+  /files/{id}:
+    delete:
+      operationId: deleteFile
+      summary: Supprimer un fichier actif de son compte
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204': { description: Fichier et métadonnées supprimés }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: Fichier introuvable pour ce compte }
+        '409': { description: Historique expiré conservé }
+        '503': { description: Stockage indisponible }
   /files:
+    get:
+      operationId: listFiles
+      summary: Lister les fichiers de son compte
+      description: Les fichiers sont triés du plus récent au plus ancien. Les métadonnées des fichiers expirés restent dans la liste après suppression du contenu.
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Métadonnées des fichiers du compte connecté
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, originalName, sizeBytes, mimeType, createdAt, expiresAt]
+                  properties:
+                    id: { type: string, format: uuid }
+                    originalName: { type: string }
+                    sizeBytes: { type: integer, format: int64 }
+                    mimeType: { type: string }
+                    createdAt: { type: string, format: date-time }
+                    expiresAt: { type: string, format: date-time }
+                    sharePath: { type: string }
+                    contentDeleted: { type: boolean }
+        '401': { $ref: '#/components/responses/Unauthorized' }
     post:
       operationId: uploadFile
       summary: Déposer un fichier avec son compte

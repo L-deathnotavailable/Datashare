@@ -63,3 +63,5 @@
 .share-link { width: 100%; padding: 10px; border: 0; border-radius: 4px; background: #f5f5f5; color: #a14e16; }
 .upload-card p { font-size: 14px; line-height: 1.5; }
 .share-download { width: fit-content; text-align: center; text-decoration: none; }
+
+.files-add { text-decoration: none; }
