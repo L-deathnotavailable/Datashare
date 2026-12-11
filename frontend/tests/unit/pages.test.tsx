@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { AuthContext } from '../../src/auth/useAuth'
 import { FilesPage } from '../../src/pages/FilesPage'
+import { UploadPage } from '../../src/pages/UploadPage'
 import { SharePage } from '../../src/pages/SharePage'
 import { AuthPage } from '../../src/pages/AuthPage'
 import { apiRequest, ApiError } from '../../src/lib/api'
@@ -71,6 +72,42 @@ describe('Mes fichiers', () => {
     await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Supprimer', exact: true }))
     await screen.findByRole('alert')
     expect(screen.getByText('actif.txt', { selector: 'strong' })).toBeVisible()
+  })
+})
+
+describe('Dépôt', () => {
+  it('envoie le fichier et la durée puis permet de copier le lien', async () => {
+    request.mockResolvedValue({ shareUrl: 'http://localhost/s/test', expiresAt: '2099-01-01' })
+    const user = userEvent.setup()
+    show(<UploadPage />)
+    expect(screen.getByRole('button', { name: 'Téléverser' })).toBeDisabled()
+    await user.upload(screen.getByLabelText('Choisir un fichier'), new File(['texte'], 'document.txt', { type: 'text/plain' }))
+    await user.selectOptions(screen.getByLabelText('Expiration'), '2')
+    await user.click(screen.getByRole('button', { name: 'Téléverser' }))
+    await screen.findByLabelText('Lien à partager')
+    const body = request.mock.calls[0][1]?.body as FormData
+    expect(body.get('expiresInDays')).toBe('2')
+    expect((body.get('file') as File).name).toBe('document.txt')
+    await user.click(screen.getByRole('button', { name: 'Copier le lien' }))
+    await screen.findByRole('button', { name: 'Lien copié' })
+  })
+
+  it('refuse un fichier trop volumineux avant la requête', async () => {
+    show(<UploadPage />)
+    const file = new File(['x'], 'grand.bin')
+    Object.defineProperty(file, 'size', { value: 1_000_000_001 })
+    await userEvent.upload(screen.getByLabelText('Choisir un fichier'), file)
+    await userEvent.click(screen.getByRole('button', { name: 'Téléverser' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('1 Go')
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  it('affiche le refus serveur', async () => {
+    request.mockRejectedValue(new Error('Format interdit'))
+    show(<UploadPage />)
+    await userEvent.upload(screen.getByLabelText('Choisir un fichier'), new File(['x'], 'test.exe'))
+    await userEvent.click(screen.getByRole('button', { name: 'Téléverser' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Format interdit')
   })
 })
 

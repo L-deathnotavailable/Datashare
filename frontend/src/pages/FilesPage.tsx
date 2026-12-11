@@ -89,6 +89,7 @@ export function FilesPage() {
       </aside>
       <section className="files-main" aria-labelledby="files-title">
         <header className="files-toolbar">
+          <Link className="files-add" to="/ajouter">Ajouter des fichiers</Link>
           <button className="files-logout" onClick={logout}>Déconnexion</button>
         </header>
         <div className="files-content">
