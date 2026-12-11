@@ -21,6 +21,7 @@ final class AuthenticationTest extends WebTestCase
         $this->client = self::createClient();
         $connection = self::getContainer()->get(Connection::class);
         self::assertStringEndsWith('_test', $connection->getDatabase());
+        $connection->executeStatement('DELETE FROM stored_file');
         $connection->executeStatement('DELETE FROM app_user');
         self::getContainer()->get('cache.rate_limiter')->clear();
     }
@@ -90,7 +91,7 @@ final class AuthenticationTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $login = $this->json();
         self::assertSame('Bearer', $login['tokenType']);
-        self::assertSame(3600, $login['expiresIn']);
+        self::assertSame(28800, $login['expiresIn']);
         $this->client->request('GET', '/api/me', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$login['accessToken']]);
         self::assertResponseIsSuccessful();
         self::assertSame($user, $this->json());

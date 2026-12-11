@@ -4,8 +4,24 @@ import { AuthContext } from './useAuth'
 
 type Session = { user: User; accessToken: string; expiresAt: number }
 
+function restoreSession(): Session | null {
+  try {
+    const stored = sessionStorage.getItem('datashare.session')
+    const session = stored ? JSON.parse(stored) : null
+    return session && typeof session.accessToken === 'string' && session.user?.id && session.expiresAt > Date.now() ? session : null
+  } catch {
+    return null
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null)
+  const [session, setSession] = useState<Session | null>(restoreSession)
+  useEffect(() => {
+    try {
+      if (session) sessionStorage.setItem('datashare.session', JSON.stringify(session))
+      else sessionStorage.removeItem('datashare.session')
+    } catch {}
+  }, [session])
   useEffect(() => {
     if (!session) return
     const timer = window.setTimeout(() => setSession(null), Math.max(0, session.expiresAt - Date.now()))
