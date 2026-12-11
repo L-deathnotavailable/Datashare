@@ -43,4 +43,10 @@ final class FileStorage
     {
         $this->client->deleteObject(['Bucket' => $this->bucket, 'Key' => $key]);
     }
+
+    public function read(string $key): \Psr\Http\Message\StreamInterface
+    {
+        $result = $this->client->getObject(['Bucket' => $this->bucket, 'Key' => $key, '@http' => ['stream' => true]]);
+        return $result['Body'];
+    }
 }

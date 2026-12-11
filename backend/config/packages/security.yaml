@@ -29,6 +29,7 @@ security:
             jwt: ~
 
     access_control:
+        - { path: '^/api/shares/[A-Za-z0-9_-]{43}(?:/download)?$', roles: PUBLIC_ACCESS }
         - { path: ^/api/docs(?:\.|$), roles: PUBLIC_ACCESS }
         - { path: ^/api/auth/(register|login)$, roles: PUBLIC_ACCESS }
         - { path: ^/api/health$, roles: PUBLIC_ACCESS }
