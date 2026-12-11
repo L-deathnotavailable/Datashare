@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { apiRequest } from '../lib/api'
+import { useAuth } from '../auth/useAuth'
 
 export function SharePage() {
   const { token } = useParams()
@@ -8,7 +9,29 @@ export function SharePage() {
 }
 
 function ShareDetails({ token }: { token: string }) {
+  const { state } = useLocation()
+  const { accessToken } = useAuth()
+  const [days, setDays] = useState('1')
   const [message, setMessage] = useState('')
+  const [saving, setSaving] = useState(false)
+  const fileId = state?.fileId
+  async function saveExpiry() {
+    if (saving) return
+    setSaving(true)
+    setMessage('')
+    try {
+      const result = await apiRequest<{ expiresAt: string }>('/files/' + fileId + '/expiration', {
+        method: 'PATCH',
+        body: JSON.stringify({ extendByDays: Number(days) }),
+      }, accessToken ?? undefined)
+      setFile((current) => current ? { ...current, expiresAt: result.expiresAt } : null)
+      setMessage('La date d’expiration a été modifiée.')
+    } catch (reason) {
+      setMessage(reason instanceof Error ? reason.message : 'La modification a échoué.')
+    } finally {
+      setSaving(false)
+    }
+  }
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.origin + '/s/' + token)
@@ -38,6 +61,12 @@ function ShareDetails({ token }: { token: string }) {
       <p className="share-expiry">Expire le {new Date(file.expiresAt).toLocaleString('fr-FR')}</p>
       <input className="share-link" aria-label="Lien à partager" readOnly value={window.location.origin + '/s/' + token} onFocus={(event) => event.target.select()} />
       <button className="upload-outline upload-submit" onClick={copyLink}>Copier le lien</button>
+      {fileId && accessToken && <div className="upload-expiry">
+        <label htmlFor="edit-expiry">Prolonger de</label>
+        <select id="edit-expiry" value={days} disabled={saving} onChange={(event) => setDays(event.target.value)}>{[1, 2, 3, 4, 5, 6].map((value) => <option key={value} value={value}>{value} {value === 1 ? 'jour' : 'jours'}</option>)}</select>
+        <small>Sept jours maximum à partir du dépôt initial.</small>
+        <button className="upload-outline" disabled={saving} onClick={saveExpiry}>{saving ? 'Enregistrement…' : 'Prolonger'}</button>
+      </div>}
       {message && <p role="status">{message}</p>}
       <a className="upload-outline upload-submit share-download" href={'/api/shares/' + token + '/download'}>Télécharger</a>
     </> : <p role="status">Chargement…</p>}

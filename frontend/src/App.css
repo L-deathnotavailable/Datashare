@@ -65,3 +65,6 @@
 .share-download { width: fit-content; text-align: center; text-decoration: none; }
 
 .files-add { text-decoration: none; }
+
+.upload-expiry { display: grid; gap: 8px; margin: 24px 0; font-size: 14px; }
+.upload-expiry select { padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 6px; font: inherit; }
