@@ -10,3 +10,14 @@ framework:
 when@test:
     framework:
         test: true
+        exceptions:
+            Symfony\Component\HttpKernel\Exception\ConflictHttpException:
+                log_level: debug
+            Symfony\Component\HttpKernel\Exception\BadRequestHttpException:
+                log_level: debug
+            Symfony\Component\HttpKernel\Exception\UnsupportedMediaTypeHttpException:
+                log_level: debug
+            Symfony\Component\HttpKernel\Exception\NotFoundHttpException:
+                log_level: debug
+            Symfony\Component\HttpKernel\Exception\GoneHttpException:
+                log_level: debug

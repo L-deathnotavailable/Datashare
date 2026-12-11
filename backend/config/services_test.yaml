@@ -1,0 +1,5 @@
+services:
+    App\Service\FileStorage:
+        autowire: true
+        arguments:
+            $bucket: datashare-tests

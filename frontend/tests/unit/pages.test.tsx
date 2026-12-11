@@ -1,0 +1,119 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { AuthContext } from '../../src/auth/useAuth'
+import { FilesPage } from '../../src/pages/FilesPage'
+import { SharePage } from '../../src/pages/SharePage'
+import { AuthPage } from '../../src/pages/AuthPage'
+import { apiRequest, ApiError } from '../../src/lib/api'
+
+vi.mock('../../src/lib/api', async (original) => ({ ...await original<object>(), apiRequest: vi.fn() }))
+const request = vi.mocked(apiRequest)
+const auth = { user: { id: 'owner', email: 'owner@example.test', createdAt: '2026-01-01' }, accessToken: 'jwt', login: vi.fn(), logout: vi.fn() }
+const files = [
+  { id: 'active', originalName: 'actif.txt', sizeBytes: 123, mimeType: 'text/plain', createdAt: '2026-01-01', expiresAt: '2099-01-01', sharePath: '/s/token', contentDeleted: false },
+  { id: 'expired', originalName: 'expire.txt', sizeBytes: 456, mimeType: 'text/plain', createdAt: '2020-01-01', expiresAt: '2020-01-02', sharePath: '/s/old', contentDeleted: true },
+]
+function show(element: React.ReactNode, path = '/') {
+  return render(<MemoryRouter initialEntries={[path]}><AuthContext.Provider value={auth}>{element}</AuthContext.Provider></MemoryRouter>)
+}
+beforeEach(() => {
+  request.mockReset()
+  auth.login.mockReset()
+  auth.logout.mockReset()
+})
+
+describe('Mes fichiers', () => {
+  it('filtre tous, actifs et expirés et préserve les traces sans actions', async () => {
+    request.mockResolvedValue(files)
+    show(<FilesPage />)
+    await screen.findByText('actif.txt', { selector: 'strong' })
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Expirés' }))
+    expect(screen.queryByText('actif.txt', { selector: 'strong' })).not.toBeInTheDocument()
+    expect(screen.getByText('expire.txt')).toBeVisible()
+    expect(screen.queryByRole('button', { name: /Supprimer expire/ })).not.toBeInTheDocument()
+    expect(screen.getByText(/il n’est plus stocké/)).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Actifs' }))
+    expect(screen.queryByText('expire.txt')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Tous' }))
+    expect(screen.getByText('expire.txt')).toBeVisible()
+  })
+
+  it('annule sans supprimer puis confirme et retire la ligne', async () => {
+    request.mockResolvedValueOnce([files[0]])
+    show(<FilesPage />)
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: /Supprimer.*actif.txt/ }))
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Annuler' }))
+    expect(request).toHaveBeenCalledTimes(1)
+    await user.click(screen.getByRole('button', { name: /Supprimer.*actif.txt/ }))
+    request.mockResolvedValueOnce(null).mockResolvedValueOnce([])
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Supprimer', exact: true }))
+    await screen.findByText('Le fichier a été supprimé.')
+    await waitFor(() => expect(screen.queryByText('actif.txt', { selector: 'strong' })).not.toBeInTheDocument())
+    expect(request).toHaveBeenCalledWith('/files/active', { method: 'DELETE' }, 'jwt')
+  })
+
+  it('affiche une panne de liste puis permet de réessayer', async () => {
+    request.mockRejectedValueOnce(new Error('Stockage indisponible')).mockResolvedValueOnce([])
+    show(<FilesPage />)
+    await screen.findByRole('alert')
+    await userEvent.click(screen.getByRole('button', { name: 'Actualiser la liste' }))
+    await screen.findByText('Aucun fichier envoyé pour le moment.')
+  })
+
+  it('conserve la ligne si la suppression échoue', async () => {
+    request.mockResolvedValueOnce([files[0]]).mockRejectedValueOnce(new Error('Suppression impossible'))
+    show(<FilesPage />)
+    await userEvent.click(await screen.findByRole('button', { name: /Supprimer.*actif.txt/ }))
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Supprimer', exact: true }))
+    await screen.findByRole('alert')
+    expect(screen.getByText('actif.txt', { selector: 'strong' })).toBeVisible()
+  })
+})
+
+describe('Partage', () => {
+  const token = 'a'.repeat(43)
+  function showShare(owner = false) {
+    render(<MemoryRouter initialEntries={[{ pathname: '/s/' + token, state: owner ? { fileId: 'active' } : undefined }]}><AuthContext.Provider value={auth}><Routes><Route path="/s/:token" element={<SharePage />} /></Routes></AuthContext.Provider></MemoryRouter>)
+  }
+  it('affiche les métadonnées sans télécharger automatiquement', async () => {
+    request.mockResolvedValue(files[0])
+    showShare()
+    await screen.findByText('actif.txt', { selector: 'strong' })
+    expect(screen.getByRole('link', { name: 'Télécharger' })).toHaveAttribute('href', '/api/shares/' + token + '/download')
+    expect(screen.queryByRole('button', { name: 'Prolonger' })).not.toBeInTheDocument()
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+
+  it('prolonge avec un nombre de jours et actualise l’échéance', async () => {
+    request.mockResolvedValueOnce(files[0]).mockResolvedValueOnce({ expiresAt: '2099-01-03' })
+    showShare(true)
+    await screen.findByText('actif.txt', { selector: 'strong' })
+    await userEvent.selectOptions(screen.getByLabelText('Prolonger de'), '2')
+    await userEvent.click(screen.getByRole('button', { name: 'Prolonger', exact: true }))
+    await screen.findByText('La date d’expiration a été modifiée.')
+    expect(request).toHaveBeenLastCalledWith('/files/active/expiration', { method: 'PATCH', body: '{"extendByDays":2}' }, 'jwt')
+  })
+
+  it('explique un lien expiré', async () => {
+    request.mockRejectedValue(new ApiError(410, 'Ce lien a expiré.'))
+    showShare()
+    expect(await screen.findByRole('alert')).toHaveTextContent('Ce lien a expiré.')
+    expect(screen.queryByRole('link', { name: 'Télécharger' })).not.toBeInTheDocument()
+  })
+})
+
+describe('Formulaires de compte', () => {
+  it('refuse une confirmation différente avant de contacter le serveur', async () => {
+    render(<MemoryRouter><AuthContext.Provider value={{ ...auth, user: null, accessToken: null }}><AuthPage mode="register" /></AuthContext.Provider></MemoryRouter>)
+    await userEvent.type(screen.getByLabelText('Email', { exact: true }), 'test@example.test')
+    await userEvent.type(screen.getByLabelText('Mot de passe', { exact: true }), 'Password-2026')
+    await userEvent.type(screen.getByLabelText('Verification du mot de passe'), 'Different-2026')
+    await userEvent.click(screen.getByRole('button', { name: 'Créer mon compte' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('identiques')
+    expect(request).not.toHaveBeenCalled()
+  })
+})
