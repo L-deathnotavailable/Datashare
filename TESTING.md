@@ -1,64 +1,82 @@
 # Tests de DataShare
 
-## Préparation
+## Plan de tests et critères d'acceptation
 
-Docker Desktop doit être démarré en mode conteneurs Linux. Depuis la racine du projet, après mise à jour des dépendances ou du Dockerfile :
+| Fonctionnalité critique | Type et outil | Critère d'acceptation |
+| --- | --- | --- |
+| Inscription | Fonctionnel PHPUnit + composant React + E2E | E-mail unique normalisé, mot de passe haché, validation explicite |
+| Connexion et session | Fonctionnel PHPUnit + unité/composant Vitest + E2E | JWT valide, huit heures, restauration dans l'onglet, déconnexion effective |
+| Dépôt | Intégration PostgreSQL/S3 + composant + E2E | Un fichier valide stocké avec propriétaire, durée et jeton ; refus des entrées invalides |
+| Consultation et téléchargement | Intégration S3 + composant + E2E | Métadonnées avant transfert, contenu téléchargé identique, accès public par jeton |
+| Liste et suppression | Intégration + composant + E2E | Isolation des comptes, confirmation/annulation, disparition après suppression |
+| Expiration et prolongation | Intégration + composant | Sept jours maximum après dépôt ; refus d'un lien expiré ; recontrôle au clic |
+| Purge et historique | Intégration PostgreSQL/S3 | Contenu effacé, métadonnées conservées, purge répétable |
+| Contrat Swagger | Fonctionnel PHPUnit | Paramètres id/token requis et routes documentées |
+| Erreurs de stockage/réseau | Fonctionnel et composants | Message exploitable, aucune erreur technique révélée dans la réponse |
+
+Les tests de fonctionnalité traversent le kernel Symfony. Les tests de fichiers utilisent réellement PostgreSQL et SeaweedFS et servent aussi de tests d'intégration. Les tests Vitest portent sur les composants et les fonctions JavaScript isolées. Les scénarios Playwright utilisent le navigateur et les services réels.
+
+## Exécuter les vérifications
+
+Docker Desktop doit être démarré en mode conteneurs Linux. Depuis la racine, après modification du Dockerfile ou des dépendances :
 
 ~~~powershell
 docker compose -p datashare build php
 docker compose -p datashare run --rm --no-deps frontend npm ci
-~~~
-
-## Tests API et composants React
-
-~~~powershell
-.\scripts\test.ps1
-~~~
-
-Le script démarre PostgreSQL et SeaweedFS, migre datashare_test, exécute PHPUnit et Vitest, compile React et lance le lint. Tout échec interrompt le script.
-
-Les 18 tests fonctionnels Symfony couvrent l'authentification, les validations du dépôt, le téléchargement public, l'isolation des comptes, la suppression, la prolongation et l'historique après purge. Ils utilisent une vraie base datashare_test et le bucket S3 datashare-tests, séparés des données de développement. Le nettoyage SQL refuse une base dont le nom ne finit pas par _test. Les fichiers S3 créés sont nettoyés en fin de test. Éviter les exécutions concurrentes sur la même base de test.
-
-Les 21 tests Vitest utilisent React Testing Library et jsdom. Les appels réseau sont simulés pour vérifier les comportements du front indépendamment du serveur. Ils couvrent le client API, le JSON et les formulaires de fichier, les erreurs réseau, la connexion persistante et son expiration, l'accueil, les filtres, la confirmation et l'annulation de suppression, le dépôt, le partage et la prolongation. Les méthodes natives du dialogue sont simulées dans jsdom ; leur fonctionnement réel est exercé avec Playwright.
-
-## Couverture
-
-~~~powershell
 .\scripts\test.ps1 -Coverage
 ~~~
 
-PCOV est installé dans l'image PHP et activé uniquement pour cette commande. PHPUnit produit :
-- backend/coverage/index.html ;
-- backend/coverage/clover.xml ;
-- /app/var/test-results.xml dans le volume backend_var, rapport JUnit.
+Sans rapport de couverture, scripts/test.ps1 lance aussi PHPUnit, Vitest, la compilation, le budget du front et le lint. Tout échec interrompt le script.
 
-Vitest et le fournisseur V8 produisent :
-- frontend/coverage/index.html ;
-- frontend/coverage/lcov.info.
+La couverture des lignes doit atteindre 70 % par partie. Le script vérifie le rapport Clover du back. Vitest applique également un seuil de 70 %. Les fichiers non exécutés restent dans le calcul : backend/src au complet, frontend/src sauf main.tsx (montage de React). Les dépendances et les tests sont exclus. PCOV mesure les lignes ; il ne fournit pas la couverture des branches. V8 mesure aussi les branches du front.
 
-Le périmètre PHP est backend/src, y compris les migrations et la fabrique OpenAPI. Le périmètre React est frontend/src, sauf main.tsx, point de montage de React. Le code des dépendances et les tests sont exclus. PCOV mesure les lignes ; il ne fournit pas de couverture des branches. Les pourcentages front et back doivent être présentés séparément.
+## Résultats de la vérification du 11 décembre 2026
 
-Résultats du 4 décembre 2026 :
-| Suite | Résultat |
+| Suite / contrôle | Résultat |
 | --- | --- |
-| PHPUnit | 18 tests, 113 assertions, réussis |
-| Couverture PHP des lignes | 75,88 % (214/282) |
-| Vitest | 21 tests réussis |
-| Couverture front des lignes | 85,86 % |
-| Couverture front des branches | 76,81 % |
-| Compilation / lint | Réussis, aucun avertissement de lint |
+| PHPUnit | 20 tests, 130 assertions, réussis |
+| Couverture PHP des lignes | 87,07 % (256/294), seuil 70 % respecté |
+| Vitest | 27 tests réussis |
+| Couverture front des lignes | 86,85 %, seuil 70 % respecté |
+| Couverture front des branches | 77,91 % |
+| Compilation / lint | Réussis après exclusion explicite des rapports générés |
+| Budget des assets | JS gzip et CSS gzip sous les budgets définis dans PERF.md |
+| Installation vierge | Script, migrations, PostgreSQL, OpenAPI, inscription et connexion validés |
 
-Ces taux ne garantissent pas l'absence de bugs. Les branches non couvertes restent visibles dans les rapports, notamment certains échecs de stockage, la copie du lien ou les réponses d'erreur des formulaires.
+Les deux tests PHP ajoutés pendant la revue vérifient le contenu absent en S3 et les paramètres des routes dans Swagger. Un test React vérifie qu'un lien devenu expiré après ouverture affiche une erreur lors du clic de téléchargement.
+
+Les scénarios de validation créent volontairement des erreurs HTTP. Les exceptions 400/404/409/410/415 attendues sont journalisées au niveau debug dans l'environnement test. Une vraie erreur serveur ou un échec d'assertion reste visible.
+
+## Rapports et preuves
+
+- backend/coverage/index.html et clover.xml : couverture PHP régénérable.
+- backend/coverage/phpunit.xml : JUnit produit par le script de test.
+- frontend/coverage/index.html et lcov.info : couverture React régénérable.
+- frontend/coverage/vitest.xml : résultat JUnit Vitest produit par le script.
+- doc/quality/phpunit-results.xml et vitest-results.xml : snapshots retenus comme preuves.
+- doc/quality/backend-coverage.png et frontend-coverage.png : captures des rapports réels.
+- doc/quality/installation.json : résultat de l'installation dans une copie vierge.
+- doc/quality/e2e-summary.json : bilan du dernier passage navigateur retenu.
+
+Le passage du 11 décembre a terminé les huit scénarios ensemble : huit réussis, zéro échec, zéro ignoré et zéro instable, en environ 90 secondes. Une tentative précédente avait atteint la limite d’inscription ; elle a été rejouée après la fenêtre normale, sans désactiver la protection.
+
+Les rapports complets régénérables sont ignorés par Git. Les snapshots de doc/quality sont destinés à la documentation et doivent être revus avant publication. Aucun commit ni publication n'est réalisé par les scripts.
+
+## Isolement des données
+
+Les tests PHP refusent de nettoyer une base dont le nom ne finit pas par _test. Ils utilisent datashare_test et le bucket datashare-tests, séparés des données de développement. Ils suppriment leurs objets et données SQL en fin de scénario. Ne pas exécuter deux suites PHP simultanément sur cette base.
+
+Les tests React simulent les appels API. jsdom simule les méthodes du dialogue HTML, dont le fonctionnement dans un navigateur est également testé avec Playwright.
 
 ## Parcours navigateur
 
-Démarrer les services :
+Démarrer l'application :
 
 ~~~powershell
 docker compose -p datashare up -d --wait
 ~~~
 
-Depuis frontend sur Windows avec Node compatible et Chrome installé :
+Depuis frontend avec Node compatible et Chrome :
 
 ~~~powershell
 npm ci
@@ -67,24 +85,30 @@ $env:PLAYWRIGHT_HTML_OPEN = 'never'
 npm run test:e2e -- --reporter=list,html
 ~~~
 
-Pour voir le navigateur, ajouter --headed. Pour ouvrir le rapport :
+Huit scénarios, quatre sur ordinateur et quatre en émulation mobile :
+- inscription, connexion, maintien après actualisation et déconnexion ;
+- refus des identifiants incorrects ;
+- confirmation de mot de passe et absence de débordement horizontal ;
+- dépôt, consultation et téléchargement dans un contexte sans compte, annulation puis confirmation de suppression, invalidation du lien.
+
+Le contenu téléchargé est comparé aux octets envoyés. Les captures de la page de partage et de la confirmation sont dans frontend/test-results. Le contexte destinataire reprend le format d'écran et l'émulation mobile du scénario.
+
+Playwright crée des comptes de test en développement. Son fichier est supprimé à la fin ; les comptes restent. Les protections d'inscription restent actives. Les mesures de performance créent aussi un compte, donc ne pas enchaîner des campagnes au-delà de cinq inscriptions par IP en quinze minutes. Un HTTP 429 doit être interprété comme une limite atteinte : attendre la fenêtre indiquée, puis rejouer la suite entière.
 
 ~~~powershell
 npx playwright show-report
 ~~~
 
-Playwright ignore les tests/unit réservés à Vitest. Quatre parcours sont joués sur ordinateur et mobile, soit huit tests :
-- inscription, connexion, persistance après actualisation et déconnexion ;
-- refus des identifiants incorrects ;
-- confirmation du mot de passe et absence de débordement horizontal ;
-- dépôt, consultation et téléchargement sans compte dans un contexte séparé, annulation puis confirmation de suppression et invalidation du lien.
+Les traces et rapports sont dans frontend/test-results et frontend/playwright-report. Le lint les ignore explicitement via .oxlintignore.
 
-Le contenu téléchargé est comparé au contenu envoyé. Le fichier du parcours est supprimé à la fin. Les comptes de test restent dans la base de développement. La limite d'inscription est conservée ; attendre quinze minutes si des relances rapprochées la déclenchent.
+## Autres contrôles et limites
 
-Vérification du 4 décembre : sept parcours ont réussi au premier passage. L'inscription desktop a dépassé le délai initial de cinq secondes pendant la compilation Docker puis a réussi après relance. Le délai des assertions a été porté à quinze secondes, avec un maximum de soixante secondes par test. Les huit scénarios ont donc été validés ; ils n'ont pas tous été rejoués ensemble après cet ajustement.
+Les scans sont dans SECURITY.md, la charge et les logs structurés dans PERF.md, les procédures de mise à jour et de correction dans MAINTENANCE.md.
 
-Les traces et rapports sont dans frontend/test-results et frontend/playwright-report. Ils sont exclus de Git et du lint, comme les rapports de couverture.
+Les tests ne prouvent pas l'absence de tout bug. Les branches non exercées incluent notamment des pannes de stockage ou de réseau en cours de transfert. L'émulation mobile ne remplace pas un essai sur appareil physique. Les essais réels de la limite de 1 Go validés séparément par la porteuse du projet restent complémentaires aux tests automatisés. Les options non implémentées (mot de passe de partage, tags et dépôt anonyme) sont hors périmètre.
 
-## Limites
+La revue a été faite à partir des captures fournies, des parcours exécutés et du code. La conformité pixel par pixel à Figma et un audit d'accessibilité formel n'ont pas été certifiés. Un retour d'utilisateur extérieur reste une recommandation pour la présentation finale.
 
-Les tests navigateur sont distincts du calcul de couverture Vitest. L'émulation mobile ne remplace pas un essai sur appareil physique. Les essais réels de la limite de 1 Go réalisés séparément restent complémentaires au test React qui simule une taille excessive. Les options non implémentées (mot de passe de partage, tags et dépôt anonyme) ne sont pas couvertes.
+Bilan consolidé du passage final dans [doc/quality/summary.json](doc/quality/summary.json). Les pourcentages front reprennent la troncature à deux décimales du rapport Vitest.
+
+Le choix du fichier déclenche un contrôle local immédiat : taille, fichier vide, extension, type annoncé par le navigateur et nom. Les tests vérifient notamment le refus sans appel API, la limite exacte de 1 000 000 000 octets et le remplacement par un fichier valide. Le serveur conserve la validation du contenu réel.

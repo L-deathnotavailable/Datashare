@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint --ignore-path .oxlintignore",
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "check:budget": "node scripts/check-budget.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
