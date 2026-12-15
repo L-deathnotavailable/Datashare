@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/app/phpunit.dist.xml" tests="20" assertions="130" errors="0" failures="0" skipped="0" time="23.624338">
+    <testsuite name="DataShare" tests="20" assertions="130" errors="0" failures="0" skipped="0" time="23.624338">
+      <testsuite name="App\Tests\Functional\AuthenticationTest" file="/app/tests/Functional/AuthenticationTest.php" tests="13" assertions="45" errors="0" failures="0" skipped="0" time="9.660991">
+        <testcase name="testRegistrationNormalizesEmailAndStoresOnlyAHash" file="/app/tests/Functional/AuthenticationTest.php" line="40" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="8" time="2.705702"/>
+        <testcase name="testDuplicateEmailIsRejectedCaseInsensitively" file="/app/tests/Functional/AuthenticationTest.php" line="53" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="3" time="0.717534"/>
+        <testcase name="testInvalidFieldsAreRejected" file="/app/tests/Functional/AuthenticationTest.php" line="61" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="4" time="0.156544"/>
+        <testcase name="testMalformedJsonIsRejected" file="/app/tests/Functional/AuthenticationTest.php" line="69" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="2" time="0.111370"/>
+        <testcase name="testWrongFieldTypesAreRejected" file="/app/tests/Functional/AuthenticationTest.php" line="75" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="2" time="0.105136"/>
+        <testcase name="testUnsupportedContentTypeIsRejected" file="/app/tests/Functional/AuthenticationTest.php" line="81" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="2" time="0.087267"/>
+        <testcase name="testLoginAndProtectedProfile" file="/app/tests/Functional/AuthenticationTest.php" line="87" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="7" time="1.345180"/>
+        <testcase name="testInvalidCredentialsDoNotRevealWhetherAnAccountExists" file="/app/tests/Functional/AuthenticationTest.php" line="101" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="4" time="0.985731"/>
+        <testcase name="testMissingAndTamperedTokensAreRejected" file="/app/tests/Functional/AuthenticationTest.php" line="112" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="3" time="0.156430"/>
+        <testcase name="testExpiredTokenIsRejected" file="/app/tests/Functional/AuthenticationTest.php" line="120" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="2" time="0.579482"/>
+        <testcase name="testLoginAttemptsAreLimited" file="/app/tests/Functional/AuthenticationTest.php" line="128" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="3" time="0.635300"/>
+        <testcase name="testRegistrationAttemptsAreLimited" file="/app/tests/Functional/AuthenticationTest.php" line="137" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="2" time="0.604553"/>
+        <testcase name="testLongPasswordsAreNotTruncated" file="/app/tests/Functional/AuthenticationTest.php" line="143" class="App\Tests\Functional\AuthenticationTest" classname="App.Tests.Functional.AuthenticationTest" assertions="3" time="1.470762"/>
+      </testsuite>
+      <testsuite name="App\Tests\Functional\FilesTest" file="/app/tests/Functional/FilesTest.php" tests="7" assertions="85" errors="0" failures="0" skipped="0" time="13.963347">
+        <testcase name="testUploadPublicMetadataAndDownload" file="/app/tests/Functional/FilesTest.php" line="92" class="App\Tests\Functional\FilesTest" classname="App.Tests.Functional.FilesTest" assertions="16" time="1.805862"/>
+        <testcase name="testUploadValidationAndAuthentication" file="/app/tests/Functional/FilesTest.php" line="112" class="App\Tests\Functional\FilesTest" classname="App.Tests.Functional.FilesTest" assertions="11" time="1.515147"/>
+        <testcase name="testMissingStorageContentReturnsAnExplicitError" file="/app/tests/Functional/FilesTest.php" line="130" class="App\Tests\Functional\FilesTest" classname="App.Tests.Functional.FilesTest" assertions="7" time="1.359975"/>
+        <testcase name="testSwaggerDocumentsTheRequiredRouteParameters" file="/app/tests/Functional/FilesTest.php" line="140" class="App\Tests\Functional\FilesTest" classname="App.Tests.Functional.FilesTest" assertions="9" time="1.611765"/>
+        <testcase name="testOwnerIsolationAndDeletion" file="/app/tests/Functional/FilesTest.php" line="151" class="App\Tests\Functional\FilesTest" classname="App.Tests.Functional.FilesTest" assertions="13" time="2.827364"/>
+        <testcase name="testExtensionLimitsAndOwnership" file="/app/tests/Functional/FilesTest.php" line="168" class="App\Tests\Functional\FilesTest" classname="App.Tests.Functional.FilesTest" assertions="15" time="2.780929"/>
+        <testcase name="testPurgeKeepsHistoryAndCannotReviveExpiredFile" file="/app/tests/Functional/FilesTest.php" line="189" class="App\Tests\Functional\FilesTest" classname="App.Tests.Functional.FilesTest" assertions="14" time="2.062306"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

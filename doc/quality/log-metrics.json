@@ -1,0 +1,110 @@
+{
+  "analyzedAt": "2026-12-11T12:47:33.395Z",
+  "count": 803,
+  "routes": [
+    {
+      "route": "/api/auth/register",
+      "requests": 10,
+      "serverErrors": 0,
+      "clientErrors": 1,
+      "bytes": 1427,
+      "meanMs": 1737.9,
+      "p95Ms": 3158
+    },
+    {
+      "route": "/api/auth/login",
+      "requests": 16,
+      "serverErrors": 0,
+      "clientErrors": 4,
+      "bytes": 7587,
+      "meanMs": 1529.25,
+      "p95Ms": 3479
+    },
+    {
+      "route": "/api/me",
+      "requests": 8,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "bytes": 1116,
+      "meanMs": 1035,
+      "p95Ms": 1418
+    },
+    {
+      "route": "/api/files",
+      "requests": 52,
+      "serverErrors": 0,
+      "clientErrors": 22,
+      "bytes": 2236,
+      "meanMs": 736.6538461538462,
+      "p95Ms": 1867
+    },
+    {
+      "route": "other",
+      "requests": 629,
+      "serverErrors": 0,
+      "clientErrors": 4,
+      "bytes": 99917722,
+      "meanMs": 300.74721780604136,
+      "p95Ms": 1100
+    },
+    {
+      "route": "/api/shares/{token}",
+      "requests": 15,
+      "serverErrors": 0,
+      "clientErrors": 9,
+      "bytes": 1086,
+      "meanMs": 426.1333333333333,
+      "p95Ms": 952
+    },
+    {
+      "route": "/api/shares/{token}/download",
+      "requests": 66,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "bytes": 66060386,
+      "meanMs": 904.8939393939394,
+      "p95Ms": 1239
+    },
+    {
+      "route": "/api/files/{id}",
+      "requests": 7,
+      "serverErrors": 0,
+      "clientErrors": 3,
+      "bytes": 315,
+      "meanMs": 1028.5714285714287,
+      "p95Ms": 1440
+    }
+  ],
+  "samples": [
+    {
+      "time": "2026-12-11T12:46:31+00:00",
+      "request_id": "3c5a000cfe3634e03c52e1744b7f4f27",
+      "method": "DELETE",
+      "route": "/api/files/{id}",
+      "status": 204,
+      "bytes": 0,
+      "duration_seconds": 0.961,
+      "upstream_seconds": "0.962"
+    },
+    {
+      "time": "2026-12-11T12:46:32+00:00",
+      "request_id": "502a333bcb8b1ad875ad9b8a853a83fc",
+      "method": "GET",
+      "route": "/api/files",
+      "status": 200,
+      "bytes": 12,
+      "duration_seconds": 0.887,
+      "upstream_seconds": "0.887"
+    },
+    {
+      "time": "2026-12-11T12:47:32+00:00",
+      "request_id": "a5a6da826a23e7c3f1b4516bf58a7f06",
+      "method": "GET",
+      "route": "/api/files",
+      "status": 200,
+      "bytes": 12,
+      "duration_seconds": 1.178,
+      "upstream_seconds": "1.179"
+    }
+  ]
+}

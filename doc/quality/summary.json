@@ -1,0 +1,82 @@
+{
+  "verifiedAt": "2026-12-11T12:50:44.363510+00:00",
+  "sourceCommit": "70d5bbf670c18f2dbb547f93808a72c20f50558b",
+  "includesUncommittedChanges": true,
+  "phpunit": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "minimumLinePercent": 70,
+    "backend": {
+      "coveredLines": 256,
+      "executableLines": 294,
+      "linePercent": 87.07
+    },
+    "frontend": {
+      "coveredLines": 185,
+      "executableLines": 213,
+      "linePercent": 86.85,
+      "branchPercent": 77.91
+    }
+  },
+  "e2e": {
+    "startedAt": "2026-12-11T12:43:07.477Z",
+    "durationMs": 90218.286,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "projects": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "security": {
+    "composerAdvisories": 0,
+    "npmVulnerabilities": 0
+  },
+  "performance": [
+    {
+      "concurrency": 1,
+      "requests": 30,
+      "failures": 0,
+      "elapsedSeconds": 27.5730313,
+      "requestsPerSecond": 1.08801965491549,
+      "medianMs": 890.2679000000026,
+      "p95Ms": 1231.9569999999985,
+      "maxMs": 1294.8868000000002,
+      "meanMs": 917.2362433333342,
+      "mebibytesPerSecond": 1.08801965491549
+    },
+    {
+      "concurrency": 5,
+      "requests": 30,
+      "failures": 0,
+      "elapsedSeconds": 6.402395699999993,
+      "requestsPerSecond": 4.6857459934880366,
+      "medianMs": 928.2588000000032,
+      "p95Ms": 1280.1229000000021,
+      "maxMs": 1495.187300000005,
+      "meanMs": 970.4817633333337,
+      "mebibytesPerSecond": 4.6857459934880366
+    }
+  ],
+  "frontBudgetPassed": true,
+  "installationPassed": true,
+  "limitations": [
+    "Local development environment",
+    "No independent human acceptance review",
+    "Backup and restore documented but not exercised on personal data",
+    "Current working tree export tested, remote clone requires authorized publication"
+  ],
+  "frontendVerifiedAt": "2026-12-11T15:56:51.466895+00:00"
+}

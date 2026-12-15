@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="27" failures="0" errors="0" time="2.713554552">
+    <testsuite name="tests/unit/api.test.ts" timestamp="2026-12-11T15:54:39.552Z" hostname="38588492457f" tests="5" failures="0" errors="0" skipped="0" time="0.049628274">
+        <testcase classname="tests/unit/api.test.ts" name="Client API &gt; transmet le JWT et le JSON" time="0.022879174">
+        </testcase>
+        <testcase classname="tests/unit/api.test.ts" name="Client API &gt; laisse le navigateur définir la frontière du formulaire de fichier" time="0.003985467">
+        </testcase>
+        <testcase classname="tests/unit/api.test.ts" name="Client API &gt; conserve le statut et les erreurs de validation" time="0.007406631">
+        </testcase>
+        <testcase classname="tests/unit/api.test.ts" name="Client API &gt; gère une réponse sans JSON et une panne réseau" time="0.004201135">
+        </testcase>
+        <testcase classname="tests/unit/api.test.ts" name="Client API &gt; accepte une suppression sans contenu" time="0.002024186">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/app.test.tsx" timestamp="2026-12-11T15:54:39.568Z" hostname="38588492457f" tests="1" failures="0" errors="0" skipped="0" time="0.42447619">
+        <testcase classname="tests/unit/app.test.tsx" name="ouvre l’accueil puis le formulaire de connexion" time="0.417980437">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/auth.test.tsx" timestamp="2026-12-11T15:54:39.572Z" hostname="38588492457f" tests="4" failures="0" errors="0" skipped="0" time="0.401564618">
+        <testcase classname="tests/unit/auth.test.tsx" name="connecte, restaure après remontage et déconnecte le compte" time="0.35093599">
+        </testcase>
+        <testcase classname="tests/unit/auth.test.tsx" name="efface la session à l’échéance du jeton" time="0.024299973">
+        </testcase>
+        <testcase classname="tests/unit/auth.test.tsx" name="ignore une session corrompue ou expirée ({invalid)" time="0.008836768">
+        </testcase>
+        <testcase classname="tests/unit/auth.test.tsx" name="ignore une session corrompue ou expirée ({&quot;user&quot;:{&quot;id&quot;:&quot;user-id&quot;,&quot;email&quot;:&quot;personne@example.test&quot;,&quot;createdAt&quot;:&quot;2026-01-01&quot;},&quot;accessToken&quot;:&quot;jwt&quot;,&quot;expiresAt&quot;:1})" time="0.011967414">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/pages.test.tsx" timestamp="2026-12-11T15:54:39.579Z" hostname="38588492457f" tests="17" failures="0" errors="0" skipped="0" time="1.83788547">
+        <testcase classname="tests/unit/pages.test.tsx" name="Mes fichiers &gt; filtre tous, actifs et expirés et préserve les traces sans actions" time="0.546125259">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Mes fichiers &gt; annule sans supprimer puis confirme et retire la ligne" time="0.182246763">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Mes fichiers &gt; affiche une panne de liste puis permet de réessayer" time="0.049553412">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Mes fichiers &gt; conserve la ligne si la suppression échoue" time="0.085045504">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Dépôt &gt; envoie le fichier et la durée puis permet de copier le lien" time="0.143970798">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Dépôt &gt; refuse un fichier trop volumineux avant la requête" time="0.037641919">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Dépôt &gt; affiche le refus serveur" time="0.052639157">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Dépôt &gt; refuse dès la sélection programme.EXE (text/plain)" time="0.039251322">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Dépôt &gt; refuse dès la sélection image.svg (image/svg+xml)" time="0.039128383">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Dépôt &gt; refuse dès la sélection document.txt (text/html)" time="0.04705688">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Dépôt &gt; refuse dès la sélection vide.txt (text/plain)" time="0.040648863">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Dépôt &gt; accepte exactement 1 Go et permet de remplacer un fichier refusé" time="0.045633635">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Partage &gt; affiche les métadonnées sans télécharger automatiquement" time="0.02398464">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Partage &gt; prolonge avec un nombre de jours et actualise l’échéance" time="0.075348497">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Partage &gt; explique un lien expiré" time="0.011777688">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Partage &gt; réévalue un lien expiré depuis l’ouverture de la page avant de télécharger" time="0.033736802">
+        </testcase>
+        <testcase classname="tests/unit/pages.test.tsx" name="Formulaires de compte &gt; refuse une confirmation différente avant de contacter le serveur" time="0.374650407">
+        </testcase>
+    </testsuite>
+</testsuites>

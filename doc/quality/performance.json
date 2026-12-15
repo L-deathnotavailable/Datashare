@@ -1,0 +1,462 @@
+{
+  "measuredAt": "2026-12-11T12:46:31.895Z",
+  "baseUrl": "http://localhost:8088",
+  "payloadBytes": 1048576,
+  "endpoint": "GET /api/shares/{token}/download",
+  "uploadMs": 1895.3234000000002,
+  "warmupRequests": 3,
+  "rounds": [
+    {
+      "concurrency": 1,
+      "requests": 30,
+      "failures": 0,
+      "elapsedSeconds": 27.5730313,
+      "requestsPerSecond": 1.08801965491549,
+      "medianMs": 890.2679000000026,
+      "p95Ms": 1231.9569999999985,
+      "maxMs": 1294.8868000000002,
+      "meanMs": 917.2362433333342,
+      "mebibytesPerSecond": 1.08801965491549,
+      "samples": [
+        {
+          "durationMs": 875.3676999999989,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "21c37fa37b857c13cdd471197e1b5ce4"
+        },
+        {
+          "durationMs": 1177.2866000000013,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "9ba2ac0da6725e07e7cd3c851d15212d"
+        },
+        {
+          "durationMs": 893.7348999999995,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "c91c6df1944211b4801152d6f886c6de"
+        },
+        {
+          "durationMs": 827.6259000000009,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "0ee15261f0f8e99ac9c6b384841bbff3"
+        },
+        {
+          "durationMs": 926.8461000000007,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "2de8f740bc72beca12dbaaafd5fab944"
+        },
+        {
+          "durationMs": 941.3137999999999,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "543a39e2a17385c867dc04e89bcbde5b"
+        },
+        {
+          "durationMs": 888.7250999999997,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "dec3608705609c5ff598a2a58853f926"
+        },
+        {
+          "durationMs": 789.5148000000008,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "596f254a5dac5032775efac50b321cf0"
+        },
+        {
+          "durationMs": 787.1870000000017,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "eac91f76895b83cad6eef12367d170ed"
+        },
+        {
+          "durationMs": 1114.6466999999975,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "fa64fec5eee0cf89f22484cfdd23bcc7"
+        },
+        {
+          "durationMs": 985.2882000000027,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "d4910b6a1f583e2e56185f8e6856ad93"
+        },
+        {
+          "durationMs": 806.0837000000029,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "defa1fbe8533de929c474cb612c94520"
+        },
+        {
+          "durationMs": 1231.9569999999985,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "dd038bd36483a40369aebb871a96a083"
+        },
+        {
+          "durationMs": 866.5354000000007,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "5ba989712e7ba747abe41ff1374756a2"
+        },
+        {
+          "durationMs": 984.9508999999998,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "11471d74ab83ef1b09663b1bc5a21e42"
+        },
+        {
+          "durationMs": 890.2679000000026,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "d96b1dc3433060959c8dbe7360bdde6e"
+        },
+        {
+          "durationMs": 849.0781999999999,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "4beb3bfed7cb5be2a147836edcfbbcd2"
+        },
+        {
+          "durationMs": 904.5178999999989,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "97a54dd09d7a61d6bbdef38721077209"
+        },
+        {
+          "durationMs": 862.706900000001,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "06d2c147ad959dd7a2b91a8e581a7705"
+        },
+        {
+          "durationMs": 972.3705000000009,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "d0e97de122465c3a3484626b1141e528"
+        },
+        {
+          "durationMs": 945.8870999999999,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "69536d5c1f2d7b85fe3cda20fafd50f4"
+        },
+        {
+          "durationMs": 838.2726000000002,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "485ac6927ab7d3d5603fc9aa7f1963f2"
+        },
+        {
+          "durationMs": 820.1847999999991,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "acd7836f13d0ddfd04e399b53fcab18f"
+        },
+        {
+          "durationMs": 1294.8868000000002,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "8849359f5550a63fa7f9253389c35666"
+        },
+        {
+          "durationMs": 800.178700000004,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "b918519c2244ae0e521865f7a37f23cb"
+        },
+        {
+          "durationMs": 910.6576000000059,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "0bf4a4a43127204728baecb01bf6f95e"
+        },
+        {
+          "durationMs": 772.228200000005,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "31353588d11c785f922996cd7d0c0629"
+        },
+        {
+          "durationMs": 903.9254999999976,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "9f899b3b1773620ae02cff74db388b07"
+        },
+        {
+          "durationMs": 892.5406000000003,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "2ad42038b8def29d55a4d32f60d3daf0"
+        },
+        {
+          "durationMs": 762.3202000000019,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "98d5f3b18b6b26259c849a25af19302c"
+        }
+      ]
+    },
+    {
+      "concurrency": 5,
+      "requests": 30,
+      "failures": 0,
+      "elapsedSeconds": 6.402395699999993,
+      "requestsPerSecond": 4.6857459934880366,
+      "medianMs": 928.2588000000032,
+      "p95Ms": 1280.1229000000021,
+      "maxMs": 1495.187300000005,
+      "meanMs": 970.4817633333337,
+      "mebibytesPerSecond": 4.6857459934880366,
+      "samples": [
+        {
+          "durationMs": 747.4722000000038,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "0109471aa6ad974291022d878b6d1ec8"
+        },
+        {
+          "durationMs": 754.815300000002,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "16bcf1eae1536a63bf1a9fd4b35ef153"
+        },
+        {
+          "durationMs": 853.9586999999956,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "c2ee11ba331ed56a4e25d0df4cc1d840"
+        },
+        {
+          "durationMs": 1134.032499999994,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "3b6e68e28ea2c7739d98c73b70822cb4"
+        },
+        {
+          "durationMs": 1495.187300000005,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "b42532a03baadb61b568e698c0ffd561"
+        },
+        {
+          "durationMs": 919.3701000000001,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "4d955676cd9f19f84d30090797b1150a"
+        },
+        {
+          "durationMs": 1121.6114000000016,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "3410d02fd1b6ca0111cd136229248718"
+        },
+        {
+          "durationMs": 1280.1229000000021,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "67b9f6e47fb15df2e90b598d39fab526"
+        },
+        {
+          "durationMs": 1082.2016000000003,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "56ddcc36e5567c55c1b8c48cac108af4"
+        },
+        {
+          "durationMs": 999.3852000000043,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "a7df96048ec865133e8604cec46a307d"
+        },
+        {
+          "durationMs": 936.2347000000009,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "7c70252fb3203677d1e8ec39346fde40"
+        },
+        {
+          "durationMs": 977.1995000000024,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "f9c2039d48d86841697b99bb211e8799"
+        },
+        {
+          "durationMs": 756.7629000000015,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "e24f22993412e89ca0a9b5d3100e1373"
+        },
+        {
+          "durationMs": 928.2588000000032,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "0b3f93013edd051b9a24abb202191afa"
+        },
+        {
+          "durationMs": 924.7960999999996,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "6615d1b9dc2b940472a312d6227a2df0"
+        },
+        {
+          "durationMs": 870.6618999999992,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "9d72bbc2dbc7b393efaa97de668720ba"
+        },
+        {
+          "durationMs": 837.6670000000013,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "c85d48932c2c387ab587dd9f292e0aa4"
+        },
+        {
+          "durationMs": 833.8396999999968,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "bd6484ea3055a2a9e79e6ae522d0b7a0"
+        },
+        {
+          "durationMs": 1005.6996999999974,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "c52449c8063fbd912c324ed9cac1312b"
+        },
+        {
+          "durationMs": 1099.3087999999989,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "0a166af22a14bb58c9922748bbe3106d"
+        },
+        {
+          "durationMs": 1137.2698999999993,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "7ac2484dc2fee1dedf56903b31a9ec87"
+        },
+        {
+          "durationMs": 1083.8250000000044,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "36acb97bc7c6368fa5f13452ed28301f"
+        },
+        {
+          "durationMs": 1080.4393999999957,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "13657d17a9bb9235c59585260000305a"
+        },
+        {
+          "durationMs": 1025.7278000000006,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "24394111b49fb0a4da7c43500b5e908b"
+        },
+        {
+          "durationMs": 864.0982999999978,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "f5786cccc1f65c2d12ddf29efa4c7ad6"
+        },
+        {
+          "durationMs": 831.4500000000044,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "f7356ae9f35db7ddb2adfb40d6f0942e"
+        },
+        {
+          "durationMs": 839.7098999999944,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "5f1fd5f0d2d37be337de6f504f865f2c"
+        },
+        {
+          "durationMs": 822.7685999999958,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "a3c9552da7bb67e7ffd63413adb20933"
+        },
+        {
+          "durationMs": 864.7467000000033,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "7030093a5939d344236f7612858099f3"
+        },
+        {
+          "durationMs": 1005.8310000000056,
+          "ok": true,
+          "status": 200,
+          "bytes": 1048576,
+          "requestId": "6fbf5d2fc5ce265255728fd99c369a04"
+        }
+      ]
+    }
+  ],
+  "budgets": {
+    "maxFailureRate": 0,
+    "p95Ms": 2000
+  }
+}

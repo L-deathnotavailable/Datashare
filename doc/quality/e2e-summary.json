@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-11T12:43:07.477Z",
+  "durationMs": 90218.286,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "projects": [
+    "desktop",
+    "mobile"
+  ]
+}

@@ -1,0 +1,641 @@
+{
+    "advisories": {
+        "api-platform/serializer": [
+            {
+                "advisoryId": "PKSA-jqcy-c6jv-nz7g",
+                "packageName": "api-platform/serializer",
+                "affectedVersions": ">=4.0.0,<4.4.11|>=5.0.0,<5.0.11",
+                "title": "Dotted keys in an input DTO are followed as property paths, bypassing #[Ignore] and writing to related entities",
+                "cve": null,
+                "link": "https://github.com/api-platform/core/security/advisories/GHSA-74mw-9v8j-74g2",
+                "reportedAt": "2026-12-04T18:20:48+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-74mw-9v8j-74g2"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-5y1y-5nxq-5nds",
+                "packageName": "api-platform/serializer",
+                "affectedVersions": ">=4.0.0,<=4.4.8|>=5.0.0,<=5.0.7",
+                "title": "Embedded resources reuse the parent's attribute cache key, bypassing property security for secured children",
+                "cve": null,
+                "link": "https://github.com/api-platform/core/security/advisories/GHSA-w5jw-x8fm-533g",
+                "reportedAt": "2026-11-16T10:27:35+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-w5jw-x8fm-533g"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-7vk1-5sxn-bn56",
+                "packageName": "api-platform/serializer",
+                "affectedVersions": "<4.4.7|>=5.0.0,<5.0.6",
+                "title": "Policy-protected properties leak across users via the attribute cache",
+                "cve": null,
+                "link": "https://github.com/api-platform/core/security/advisories/GHSA-cwhh-732q-p35c",
+                "reportedAt": "2026-11-06T13:04:04+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-cwhh-732q-p35c"
+                    }
+                ],
+                "severity": "low"
+            },
+            {
+                "advisoryId": "PKSA-dnc8-62hq-gp6t",
+                "packageName": "api-platform/serializer",
+                "affectedVersions": "<4.4.7|>=5.0.0,<5.0.6",
+                "title": "Property-level securityPostDenormalize is skipped when the property has #[SerializedName] or #[SerializedPath]",
+                "cve": null,
+                "link": "https://github.com/api-platform/core/security/advisories/GHSA-8v47-3hr7-pqm3",
+                "reportedAt": "2026-11-06T13:03:54+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-8v47-3hr7-pqm3"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "api-platform/state": [
+            {
+                "advisoryId": "PKSA-zv16-w3h2-shzm",
+                "packageName": "api-platform/state",
+                "affectedVersions": ">=4.1.0,<4.4.9|>=5.0.0,<5.0.8",
+                "title": "Worker mode: request values are written into the cached operation metadata (Link security bypass, URI variable validation frozen, hidden resources disclosed through IRI resolution)",
+                "cve": null,
+                "link": "https://github.com/api-platform/core/security/advisories/GHSA-xmq6-3c6q-fr8m",
+                "reportedAt": "2026-11-16T10:28:03+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-xmq6-3c6q-fr8m"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "api-platform/symfony": [
+            {
+                "advisoryId": "PKSA-ynkn-ffpp-t7kj",
+                "packageName": "api-platform/symfony",
+                "affectedVersions": ">=4.1.0,<4.4.9|>=5.0.0,<5.0.8",
+                "title": "Worker mode: request values are written into the cached operation metadata (Link security bypass, URI variable validation frozen, hidden resources disclosed through IRI resolution)",
+                "cve": null,
+                "link": "https://github.com/api-platform/core/security/advisories/GHSA-xmq6-3c6q-fr8m",
+                "reportedAt": "2026-11-16T10:28:03+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-xmq6-3c6q-fr8m"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-8n97-592t-zqn7",
+                "packageName": "api-platform/symfony",
+                "affectedVersions": "<4.4.7|>=5.0.0,<5.0.6",
+                "title": "GraphQL: a mutation denied by `securityPostDenormalize` (or failing validation) is persisted by a later mutation in the same request",
+                "cve": null,
+                "link": "https://github.com/api-platform/core/security/advisories/GHSA-35f3-vw58-447m",
+                "reportedAt": "2026-11-06T13:03:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-35f3-vw58-447m"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "guzzlehttp/guzzle": [
+            {
+                "advisoryId": "PKSA-3vmw-783p-b41f",
+                "packageName": "guzzlehttp/guzzle",
+                "affectedVersions": "<7.17.4|>=8.0.0,<8.6.4",
+                "title": "Response header lines misread as separate headers in guzzlehttp/guzzle",
+                "cve": null,
+                "link": "https://github.com/guzzle/guzzle/security/advisories/GHSA-q8xj-qg45-4pvq",
+                "reportedAt": "2026-12-07T03:07:02+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-q8xj-qg45-4pvq"
+                    }
+                ],
+                "severity": "low"
+            },
+            {
+                "advisoryId": "PKSA-qbjw-g7cw-56zd",
+                "packageName": "guzzlehttp/guzzle",
+                "affectedVersions": ">=7.3.0,<7.17.1|>=8.0.0,<8.6.1",
+                "title": "Proxy credentials disclosed to tunneled origins by the stream handler in guzzlehttp/guzzle",
+                "cve": null,
+                "link": "https://github.com/guzzle/guzzle/security/advisories/GHSA-fhrc-5gm6-wm85",
+                "reportedAt": "2026-12-01T16:52:08+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-fhrc-5gm6-wm85"
+                    }
+                ],
+                "severity": "low"
+            },
+            {
+                "advisoryId": "PKSA-kv5x-nfzp-zykx",
+                "packageName": "guzzlehttp/guzzle",
+                "affectedVersions": ">=8.0.0,<8.5.5",
+                "title": "Reparsed URI string can bypass host-based checks in guzzlehttp/guzzle",
+                "cve": null,
+                "link": "https://github.com/guzzle/guzzle/security/advisories/GHSA-2g6w-c7gx-fxj8",
+                "reportedAt": "2026-11-21T21:14:45+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-2g6w-c7gx-fxj8"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-3rbx-zm6m-g9fw",
+                "packageName": "guzzlehttp/guzzle",
+                "affectedVersions": "<7.16.5|>=8.0.0,<8.5.4",
+                "title": "Malformed proxy URL can silently bypass the configured proxy in guzzlehttp/guzzle",
+                "cve": null,
+                "link": "https://github.com/guzzle/guzzle/security/advisories/GHSA-q8h8-pjjq-cq2h",
+                "reportedAt": "2026-11-20T23:19:17+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-q8h8-pjjq-cq2h"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-w3q2-571g-f8mk",
+                "packageName": "guzzlehttp/guzzle",
+                "affectedVersions": "<7.16.3|>=8.0.0,<8.5.2",
+                "title": "URI fragments disclosed in stream handler request targets in guzzlehttp/guzzle",
+                "cve": null,
+                "link": "https://github.com/guzzle/guzzle/security/advisories/GHSA-gqx6-m769-3x35",
+                "reportedAt": "2026-11-17T16:27:07+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-gqx6-m769-3x35"
+                    }
+                ],
+                "severity": "low"
+            }
+        ],
+        "lcobucci/jwt": [
+            {
+                "advisoryId": "PKSA-gxrx-sxdy-684f",
+                "packageName": "lcobucci/jwt",
+                "affectedVersions": "<=5.6.1",
+                "title": "ECDSA verify() throws on a correctly-sized signature whose R or S has 17+ leading zero bytes",
+                "cve": null,
+                "link": "https://github.com/lcobucci/jwt/security/advisories/GHSA-g3gx-p6xp-9gxq",
+                "reportedAt": "2026-11-19T19:49:13+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-g3gx-p6xp-9gxq"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "symfony/doctrine-bridge": [
+            {
+                "advisoryId": "PKSA-zyt8-ksth-zvwf",
+                "packageName": "symfony/doctrine-bridge",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133759: Doctrine Remember-Me Token Provider Accepts Outdated Tokens Under the Series of Their Copy, Also After Logout",
+                "cve": "CVE-2026-133759",
+                "link": "https://symfony.com/cve-2026-133759",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-4q5m-f3jq-v37c"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/doctrine-bridge/CVE-2026-133759.yaml"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "symfony/framework-bundle": [
+            {
+                "advisoryId": "PKSA-npfz-gx1q-56m6",
+                "packageName": "symfony/framework-bundle",
+                "affectedVersions": ">=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133762: Without APP_RUNTIME_MODE, HTTP Workers Running Under the CLI SAPI Return Full Exception Dumps in Production",
+                "cve": "CVE-2026-133762",
+                "link": "https://symfony.com/cve-2026-133762",
+                "reportedAt": "2026-11-25T09:22:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-rvjx-g4vq-c3hv"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/framework-bundle/CVE-2026-133762.yaml"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-y4cd-vht6-nc2m",
+                "packageName": "symfony/framework-bundle",
+                "affectedVersions": ">=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133747: Scoped HTTP Clients With Caching Enabled Send Their Credentials to Any Origin",
+                "cve": "CVE-2026-133747",
+                "link": "https://symfony.com/cve-2026-133747",
+                "reportedAt": "2026-11-25T09:22:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-4vfr-w5wp-83fr"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/framework-bundle/CVE-2026-133747.yaml"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-6hr5-x8r3-djyd",
+                "packageName": "symfony/framework-bundle",
+                "affectedVersions": ">=5.4.44,<5.4.57|>=6.4.12,<6.4.51|>=7.1.5,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133745: Trailing-Slash and Scheme Redirects Send Paths Starting With // to Another Host",
+                "cve": "CVE-2026-133745",
+                "link": "https://symfony.com/cve-2026-133745",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-q2qh-q4p8-qcmj"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/framework-bundle/CVE-2026-133745.yaml"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "symfony/http-kernel": [
+            {
+                "advisoryId": "PKSA-k1tg-4k6j-w4xf",
+                "packageName": "symfony/http-kernel",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133743: Inline Fragments Let Untrusted Forwarded Headers Change the URLs of asset() and absolute_url(): Incomplete Fix for CVE-2026-123339",
+                "cve": "CVE-2026-133743",
+                "link": "https://symfony.com/cve-2026-133743",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-8cww-v5fg-2mf9"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/http-kernel/CVE-2026-133743.yaml"
+                    }
+                ],
+                "severity": "high"
+            }
+        ],
+        "symfony/routing": [
+            {
+                "advisoryId": "PKSA-pbtx-4qgh-mmkh",
+                "packageName": "symfony/routing",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133746: UrlGenerator Can Still Generate URLs to Another Host: Incomplete Fix for CVE-2026-45065",
+                "cve": "CVE-2026-133746",
+                "link": "https://symfony.com/cve-2026-133746",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-cpx6-mpfq-c6cr"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/routing/CVE-2026-133746.yaml"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-2vy6-qchn-f13r",
+                "packageName": "symfony/routing",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133754: UrlGenerator Lets Host Placeholder Values Send Generated URLs to Another Host",
+                "cve": "CVE-2026-133754",
+                "link": "https://symfony.com/cve-2026-133754",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-wgv4-frv7-c8c5"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/routing/CVE-2026-133754.yaml"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "symfony/security-core": [
+            {
+                "advisoryId": "PKSA-59pp-zpks-w3hf",
+                "packageName": "symfony/security-core",
+                "affectedVersions": ">=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133753: The Unanimous Strategy Grants access_control Rules When Only One of Their Roles Matches: Regression of CVE-2020-5275",
+                "cve": "CVE-2026-133753",
+                "link": "https://symfony.com/cve-2026-133753",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-h32j-4qcq-hw69"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/security-core/CVE-2026-133753.yaml"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "symfony/security-http": [
+            {
+                "advisoryId": "PKSA-df26-3374-7rf4",
+                "packageName": "symfony/security-http",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-134790: Login Redirects Can Still Reach Another Host When the Session Cookie Domain Is Set: Incomplete Fix for CVE-2017-16652",
+                "cve": "CVE-2026-134790",
+                "link": "https://symfony.com/cve-2026-134790",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-xf2q-gfhq-mv2q"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/security-http/CVE-2026-134790.yaml"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "symfony/serializer": [
+            {
+                "advisoryId": "PKSA-1b51-1qqv-synq",
+                "packageName": "symfony/serializer",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133761: CsvEncoder Nests Rows Once per Key Separator of a Header, Letting a Small CSV Payload Crash PHP",
+                "cve": "CVE-2026-133761",
+                "link": "https://symfony.com/cve-2026-133761",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-4xg9-mw5c-qq5p"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/serializer/CVE-2026-133761.yaml"
+                    }
+                ],
+                "severity": "high"
+            },
+            {
+                "advisoryId": "PKSA-8kyx-1yw4-pbyj",
+                "packageName": "symfony/serializer",
+                "affectedVersions": ">=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133752: The Serializer Doesn't Enforce #[Ignore] on the Class Picked by a Discriminator Map or object_to_populate",
+                "cve": "CVE-2026-133752",
+                "link": "https://symfony.com/cve-2026-133752",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-qv8q-hf5w-5gjf"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/serializer/CVE-2026-133752.yaml"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "twig/twig": [
+            {
+                "advisoryId": "PKSA-tfq6-ydd8-dhbf",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=1.0.0,<2.0.0|>=2.0.0,<3.0.0|>=3.0.0,<3.31.1",
+                "title": "CVE-2026-133764: Sandbox `__toString()` policy bypass via the input of custom tests",
+                "cve": "CVE-2026-133764",
+                "link": "https://symfony.com/cve-2026-133764",
+                "reportedAt": "2026-11-24T12:48:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-rc9g-xwx4-rmfh"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133764.yaml"
+                    }
+                ],
+                "severity": "low"
+            },
+            {
+                "advisoryId": "PKSA-v6ry-d7gg-9dnc",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=1.0.0,<2.0.0|>=2.0.0,<3.0.0|>=3.0.0,<3.31.1",
+                "title": "CVE-2026-133770: Sandboxed templates can rewrite application-owned `Markup` objects through their constructor",
+                "cve": "CVE-2026-133770",
+                "link": "https://symfony.com/cve-2026-133770",
+                "reportedAt": "2026-11-24T12:48:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-r34x-hh9h-9q9c"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133770.yaml"
+                    }
+                ],
+                "severity": "low"
+            },
+            {
+                "advisoryId": "PKSA-pkw5-3qxt-b654",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=3.28.0,<3.31.1",
+                "title": "CVE-2026-133766: Sandbox `__toString()` policy bypass via spread arguments",
+                "cve": "CVE-2026-133766",
+                "link": "https://symfony.com/cve-2026-133766",
+                "reportedAt": "2026-11-24T12:48:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-56wp-8m9q-4354"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133766.yaml"
+                    }
+                ],
+                "severity": "low"
+            },
+            {
+                "advisoryId": "PKSA-dq27-x2jc-ksbp",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=3.21.0,<3.31.1",
+                "title": "CVE-2026-133763: Sandbox `__toString()` policy bypass via the `is true` test",
+                "cve": "CVE-2026-133763",
+                "link": "https://symfony.com/cve-2026-133763",
+                "reportedAt": "2026-11-24T12:48:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-567w-cx2v-jc85"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133763.yaml"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-szz8-81wy-3x8z",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=1.0.0,<2.0.0|>=2.0.0,<3.0.0|>=3.0.0,<3.31.1",
+                "title": "CVE-2026-133768: Sandbox property allow-list bypass via the `join` filter on non-iterable objects",
+                "cve": "CVE-2026-133768",
+                "link": "https://symfony.com/cve-2026-133768",
+                "reportedAt": "2026-11-24T12:48:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-p2x6-ppf3-32r3"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133768.yaml"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-2xyw-sdzb-ywxg",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=3.23.0,<3.31.1",
+                "title": "CVE-2026-133765: Sandbox `__toString()` policy bypass via assignment and destructuring expressions",
+                "cve": "CVE-2026-133765",
+                "link": "https://symfony.com/cve-2026-133765",
+                "reportedAt": "2026-11-24T12:48:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-ccrc-gqhf-3cxc"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133765.yaml"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-hjpc-r7p2-zyfx",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=1.0.0,<2.0.0|>=2.0.0,<3.0.0|>=3.0.0,<3.31.1",
+                "title": "CVE-2026-133767: Sandbox allow-list and `__toString()` bypass via a dynamic `embed` parent expression",
+                "cve": "CVE-2026-133767",
+                "link": "https://symfony.com/cve-2026-133767",
+                "reportedAt": "2026-11-24T12:48:46+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-fmp9-6wxr-cfmq"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133767.yaml"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-hs2m-ms65-2zgg",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=1.0.0,<2.0.0|>=2.0.0,<3.0.0|>=3.0.0,<3.31.0",
+                "title": "CVE-2026-133771: Missing autoescaping for a variable named like a macro import alias of another scope",
+                "cve": "CVE-2026-133771",
+                "link": "https://symfony.com/cve-2026-133771",
+                "reportedAt": "2026-11-23T16:31:37+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-63v2-9rx5-wjgr"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133771.yaml"
+                    }
+                ],
+                "severity": "low"
+            },
+            {
+                "advisoryId": "PKSA-k9x8-rxqp-rkb4",
+                "packageName": "twig/twig",
+                "affectedVersions": ">=3.15.0,<3.31.0",
+                "title": "CVE-2026-133772: Sandbox Tag Allow-List Bypass via the Branch of a `guard` Tag That Isn't Selected",
+                "cve": "CVE-2026-133772",
+                "link": "https://symfony.com/cve-2026-133772",
+                "reportedAt": "2026-11-23T16:31:37+00:00",
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-qr49-4294-4gmw"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "twig/twig/CVE-2026-133772.yaml"
+                    }
+                ],
+                "severity": "low"
+            }
+        ]
+    },
+    "abandoned": [],
+    "filter": [],
+    "cooldown": []
+}

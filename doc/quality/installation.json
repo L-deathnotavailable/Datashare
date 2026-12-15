@@ -1,0 +1,15 @@
+{
+  "project": "datashare-install-check",
+  "checkedAt": "2026-12-11T12:34:49.9277189Z",
+  "passed": true,
+  "checks": [
+    "setup",
+    "migrations",
+    "database health",
+    "OpenAPI",
+    "registration",
+    "login"
+  ],
+  "volumesRemoved": false,
+  "method": "Export des fichiers suivis et non ignorés vers un répertoire vierge, sans secrets ni dépendances locales"
+}

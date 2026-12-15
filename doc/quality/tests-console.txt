@@ -1,0 +1,176 @@
+ Container datashare-seaweedfs-1 Running 
+ Container datashare-database-1 Running 
+ Container datashare-database-1 Running 
+ Container datashare-database-1 Waiting 
+ Container datashare-database-1 Healthy 
+ Container datashare-php-run-ba0f169783db Creating 
+ Container datashare-php-run-ba0f169783db Created 
+Database "datashare_test" for connection named default already exists. Skipped.
+ Container datashare-database-1 Running 
+ Container datashare-database-1 Waiting 
+ Container datashare-database-1 Healthy 
+ Container datashare-php-run-01cb3d5ca259 Creating 
+ Container datashare-php-run-01cb3d5ca259 Created 
+
+ [OK] Already at the latest version ("App\Migrations\Version20261204120000")    
+
+ Container datashare-database-1 Running 
+ Container datashare-database-1 Waiting 
+ Container datashare-database-1 Healthy 
+ Container datashare-php-run-1d7e7b212101 Creating 
+ Container datashare-php-run-1d7e7b212101 Created 
+PHPUnit 13.4.5 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28 with PCOV 1.0.12
+Configuration: /app/phpunit.dist.xml
+
+....................                                              20 / 20 (100%)
+
+Time: 00:23.726, Memory: 77.50 MB
+
+[30;42mOK (20 tests, 130 assertions)[0m
+
+Generating code coverage report in Clover XML format ... done [00:00.036]
+
+Generating code coverage report in HTML format ... done [00:04.291]
+
+
+[1;37;40mCode Coverage Report:        [0m
+[1;37;40m  2026-12-11 12:49:23        [0m
+[1;37;40m                             [0m
+[1;37;40m Summary:                    [0m
+[37;41m  Classes:   42.85% (9/21)   [0m
+[30;43m  Methods:   64.58% (31/48)  [0m
+[30;43m  Lines:     87.07% (256/294)[0m
+
+App\Command\PurgeExpiredFilesCommand
+  [37;41mMethods:  50.00% ( 1/ 2)[0m   [30;43mLines:  86.95% ( 20/ 23)[0m
+App\Controller\AuthController
+  [30;42mMethods: 100.00% ( 2/ 2)[0m   [30;42mLines: 100.00% ( 11/ 11)[0m
+App\Controller\FileDeleteController
+  [37;41mMethods:   0.00% ( 0/ 1)[0m   [30;43mLines:  83.33% ( 10/ 12)[0m
+App\Controller\FileExpiryController
+  [30;42mMethods: 100.00% ( 1/ 1)[0m   [30;42mLines: 100.00% ( 15/ 15)[0m
+App\Controller\FileListController
+  [30;42mMethods: 100.00% ( 1/ 1)[0m   [30;42mLines: 100.00% ( 15/ 15)[0m
+App\Controller\FileUploadController
+  [37;41mMethods:   0.00% ( 0/ 1)[0m   [30;43mLines:  77.19% ( 44/ 57)[0m
+App\Controller\ShareController
+  [30;43mMethods:  66.66% ( 2/ 3)[0m   [30;42mLines:  96.42% ( 27/ 28)[0m
+App\Dto\RegistrationInput
+  [30;42mMethods: 100.00% ( 1/ 1)[0m   [30;42mLines: 100.00% (  1/  1)[0m
+App\Entity\User
+  [30;43mMethods:  80.00% ( 8/10)[0m   [30;43mLines:  87.50% ( 14/ 16)[0m
+App\EventSubscriber\ApiSubscriber
+  [30;43mMethods:  75.00% ( 3/ 4)[0m   [30;42mLines:  95.45% ( 21/ 22)[0m
+App\EventSubscriber\JwtSubscriber
+  [37;41mMethods:  50.00% ( 1/ 2)[0m   [37;41mLines:  50.00% (  1/  2)[0m
+App\Http\ProblemResponse
+  [30;42mMethods: 100.00% ( 1/ 1)[0m   [30;42mLines: 100.00% (  8/  8)[0m
+App\OpenApi\AuthOpenApiFactory
+  [30;42mMethods: 100.00% ( 2/ 2)[0m   [30;42mLines: 100.00% ( 37/ 37)[0m
+App\Repository\UserRepository
+  [30;42mMethods: 100.00% ( 2/ 2)[0m   [30;42mLines: 100.00% (  2/  2)[0m
+App\Security\LoginFailureHandler
+  [30;42mMethods: 100.00% ( 1/ 1)[0m   [30;42mLines: 100.00% (  3/  3)[0m
+App\Service\FileStorage
+  [30;42mMethods: 100.00% ( 4/ 4)[0m   [30;42mLines: 100.00% ( 19/ 19)[0m
+App\Service\RegistrationService
+  [37;41mMethods:  50.00% ( 1/ 2)[0m   [30;43mLines:  80.00% (  8/ 10)[0m
+ Container datashare-database-1 Running 
+ Container datashare-database-1 Waiting 
+ Container datashare-database-1 Healthy 
+ Container datashare-php-run-e5e38b3ba5ee Creating 
+ Container datashare-php-run-e5e38b3ba5ee Created 
+Couverture des lignes : 87.07 % (256/294), seuil : 70 %.
+ Container datashare-frontend-run-ce35daea84dd Creating 
+ Container datashare-frontend-run-ce35daea84dd Created 
+
+> datashare-frontend@0.0.0 test:coverage
+> vitest run --coverage
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/app[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m tests/unit/api.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m tests/unit/auth.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 516[2mms[22m[39m
+   [33m[2m✓[22m[39m connecte, restaure après remontage et déconnecte le compte[33m 451[2mms[22m[39m
+ [32m✓[39m tests/unit/app.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 546[2mms[22m[39m
+   [33m[2m✓[22m[39m ouvre l’accueil puis le formulaire de connexion[33m 540[2mms[22m[39m
+ [32m✓[39m tests/unit/pages.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2412[2mms[22m[39m
+   [32m✓[39m Mes fichiers [2m(4)[22m
+     [33m[2m✓[22m[39m filtre tous, actifs et expirés et préserve les traces sans actions[33m 698[2mms[22m[39m
+   [32m✓[39m Formulaires de compte [2m(1)[22m
+     [33m[2m✓[22m[39m refuse une confirmation différente avant de contacter le serveur[33m 563[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 12:49:33
+[2m   Duration [22m 7.62s[2m (environment 49%, tests 20%, setup 13%, import 8%, transform 8%, worker 2%)[22m
+
+JUNIT report written to /app/coverage/vitest.xml
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+------------------|---------|----------|---------|---------|-------------------
+File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------|---------|----------|---------|---------|-------------------
+All files         |   82.77 |    76.49 |    87.5 |   86.06 |                   
+ src              |     100 |    66.66 |     100 |     100 |                   
+  App.tsx         |     100 |    66.66 |     100 |     100 | 15-29,35-46       
+ src/auth         |   96.42 |    94.44 |     100 |     100 |                   
+  AuthContext.tsx |     100 |      100 |     100 |     100 |                   
+  useAuth.ts      |      80 |       50 |     100 |     100 | 9                 
+ src/lib          |     100 |      100 |     100 |     100 |                   
+  api.ts          |     100 |      100 |     100 |     100 |                   
+ src/pages        |   79.16 |    74.26 |   83.67 |   82.82 |                   
+  AuthPage.tsx    |   59.45 |    65.95 |     100 |    64.7 | 28-43             
+  FilesPage.tsx   |   87.32 |    77.35 |   86.95 |   92.45 | 59-60,127-128     
+  SharePage.tsx   |   79.16 |    71.79 |   83.33 |   80.95 | 32,38-42,51,63,77 
+  UploadPage.tsx  |   83.33 |    84.37 |   66.66 |   88.23 | 42,54-58          
+------------------|---------|----------|---------|---------|-------------------
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+ Container datashare-frontend-run-b3e100be6441 Creating 
+ Container datashare-frontend-run-b3e100be6441 Created 
+
+> datashare-frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.52 kB │ gzip:  0.31 kB
+dist/assets/index-CYvXKXY1.css    7.76 kB │ gzip:  2.29 kB
+dist/assets/index-U1e7QR7C.js   274.86 kB │ gzip: 86.92 kB
+
+✓ built in 1.24s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+ Container datashare-frontend-run-8424dce19e19 Creating 
+ Container datashare-frontend-run-8424dce19e19 Created 
+
+> datashare-frontend@0.0.0 check:budget
+> node scripts/check-budget.mjs
+
+JavaScript gzip : 86008/102400 octets ; CSS gzip : 2281/10240 octets.
+ Container datashare-frontend-run-06d69c7726e3 Creating 
+ Container datashare-frontend-run-06d69c7726e3 Created 
+
+> datashare-frontend@0.0.0 lint
+> oxlint --ignore-path .oxlintignore
+
+Found 0 warnings and 0 errors.
+Finished in 268ms on 20 files with 116 rules using 20 threads.
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,0 +1,22 @@
+{
+  "measuredAt": "2026-12-11T15:54:46.565Z",
+  "assets": [
+    {
+      "name": "index-CULNlfK8.js",
+      "bytes": 276007,
+      "gzipBytes": 86415
+    },
+    {
+      "name": "index-CYvXKXY1.css",
+      "bytes": 7762,
+      "gzipBytes": 2281
+    }
+  ],
+  "jsGzipBytes": 86415,
+  "cssGzipBytes": 2281,
+  "budgets": {
+    "jsGzipBytes": 102400,
+    "cssGzipBytes": 10240
+  },
+  "passed": true
+}
