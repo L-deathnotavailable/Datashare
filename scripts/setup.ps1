@@ -1,8 +1,13 @@
+param(
+    [ValidatePattern('^[a-z0-9][a-z0-9_-]+$')]
+    [string]$ProjectName = 'datashare'
+)
+
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 
 function Invoke-Compose {
-    & docker compose --project-directory $projectRoot -f (Join-Path $projectRoot 'compose.yaml') -p datashare @args
+    & docker compose --project-directory $projectRoot -f (Join-Path $projectRoot 'compose.yaml') -p $ProjectName @args
     if ($LASTEXITCODE -ne 0) { throw 'La commande Docker a échoué.' }
 }
 
