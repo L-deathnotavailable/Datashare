@@ -45,12 +45,18 @@ final class AuthOpenApiFactory implements OpenApiFactoryInterface
                     operationId: $definition['operationId'],
                     tags: [match ($path) {
                         '/health' => 'État du service',
-                        '/files' => 'Fichiers',
+                        '/files', '/files/{id}', '/files/{id}/expiration', '/shares/{token}', '/shares/{token}/download' => 'Fichiers',
                         default => 'Authentification',
                     }],
                     responses: $definition['responses'],
                     summary: $definition['summary'],
                     description: $definition['description'] ?? null,
+                    parameters: array_map(static fn (array $parameter): Model\Parameter => new Model\Parameter(
+                        name: $parameter['name'],
+                        in: $parameter['in'],
+                        required: $parameter['required'] ?? false,
+                        schema: $parameter['schema'] ?? [],
+                    ), $definition['parameters'] ?? []),
                     requestBody: $body ? new Model\RequestBody(content: new \ArrayObject($body['content']), required: $body['required']) : null,
                     security: $definition['security'] ?? [],
                 );

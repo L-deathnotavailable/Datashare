@@ -1,11 +1,87 @@
 openapi: 3.0.3
 info:
-  title: DataShare — Authentification
+  title: DataShare API
   version: 0.1.0
-  description: Contrat des routes implémentées. Les routes de fichiers seront ajoutées au fil du développement.
+  description: Contrat des routes d’authentification, de gestion et de partage des fichiers.
 servers:
   - url: http://localhost:8088/api
 paths:
+  /files/{id}/expiration:
+    patch:
+      operationId: extendFileExpiration
+      summary: Prolonger un fichier actif de son compte
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [extendByDays]
+              properties:
+                extendByDays: { type: integer, minimum: 1, maximum: 7 }
+      description: Prolongation de l’échéance actuelle, sans dépasser sept jours après le dépôt initial.
+      responses:
+        '200':
+          description: Expiration prolongée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  expiresAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: Fichier introuvable pour ce compte }
+        '410': { description: Fichier déjà expiré }
+        '415': { description: JSON requis }
+        '422': { description: Durée invalide ou limite cumulée dépassée }
+  /shares/{token}:
+    get:
+      operationId: getShareMetadata
+      summary: Consulter les métadonnées publiques avant téléchargement
+      parameters:
+        - name: token
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+      responses:
+        '200':
+          description: Métadonnées publiques
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [originalName, sizeBytes, mimeType, expiresAt]
+                properties:
+                  originalName: { type: string }
+                  sizeBytes: { type: integer, format: int64 }
+                  mimeType: { type: string }
+                  expiresAt: { type: string, format: date-time }
+        '404': { description: Lien introuvable }
+        '410': { description: Lien expiré }
+  /shares/{token}/download:
+    get:
+      operationId: downloadSharedFile
+      summary: Télécharger le fichier après vérification de son expiration
+      parameters:
+        - name: token
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+      responses:
+        '200':
+          description: Contenu transmis en flux avec Content-Disposition attachment
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        '404': { description: Lien ou contenu introuvable }
+        '410': { description: Lien expiré }
+        '503': { description: Stockage momentanément indisponible }
   /files/{id}:
     delete:
       operationId: deleteFile
@@ -51,7 +127,7 @@ paths:
     post:
       operationId: uploadFile
       summary: Déposer un fichier avec son compte
-      description: Un fichier non vide de 1 000 000 000 octets maximum. Expiration de 7 jours par défaut. Le lien de partage est généré mais sa page sera implémentée avec US02.
+      description: Un fichier non vide de 1 000 000 000 octets maximum. Expiration de 7 jours par défaut. La réponse fournit le lien de consultation publique.
       security: [{ bearerAuth: [] }]
       requestBody:
         required: true
@@ -147,7 +223,7 @@ paths:
                 properties:
                   accessToken: { type: string }
                   tokenType: { type: string, enum: [Bearer] }
-                  expiresIn: { type: integer, example: 3600 }
+                  expiresIn: { type: integer, example: 28800 }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '415':

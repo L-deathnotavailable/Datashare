@@ -137,6 +137,17 @@ final class FilesTest extends WebTestCase
         self::assertSame('Le contenu de ce fichier est indisponible.', $this->json()['detail']);
     }
 
+    public function testSwaggerDocumentsTheRequiredRouteParameters(): void
+    {
+        $this->client->request('GET', '/api/docs.jsonopenapi');
+        self::assertResponseIsSuccessful();
+        $paths = $this->json()['paths'];
+        self::assertSame('token', $paths['/api/shares/{token}/download']['get']['parameters'][0]['name']);
+        self::assertTrue($paths['/api/shares/{token}/download']['get']['parameters'][0]['required']);
+        self::assertSame('id', $paths['/api/files/{id}']['delete']['parameters'][0]['name']);
+        self::assertArrayHasKey('patch', $paths['/api/files/{id}/expiration']);
+    }
+
     public function testOwnerIsolationAndDeletion(): void
     {
         $file = $this->upload();
