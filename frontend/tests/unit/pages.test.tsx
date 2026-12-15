@@ -30,6 +30,7 @@ describe('Mes fichiers', () => {
     request.mockResolvedValue(files)
     show(<FilesPage />)
     await screen.findByText('actif.txt', { selector: 'strong' })
+    expect(screen.getByText('123 octets')).toBeVisible()
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Expirés' }))
     expect(screen.queryByText('actif.txt', { selector: 'strong' })).not.toBeInTheDocument()
@@ -97,17 +98,43 @@ describe('Dépôt', () => {
     const file = new File(['x'], 'grand.bin')
     Object.defineProperty(file, 'size', { value: 1_000_000_001 })
     await userEvent.upload(screen.getByLabelText('Choisir un fichier'), file)
-    await userEvent.click(screen.getByRole('button', { name: 'Téléverser' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('1 Go')
+    expect(screen.getByRole('button', { name: 'Téléverser' })).toBeDisabled()
     expect(request).not.toHaveBeenCalled()
   })
 
   it('affiche le refus serveur', async () => {
     request.mockRejectedValue(new Error('Format interdit'))
     show(<UploadPage />)
-    await userEvent.upload(screen.getByLabelText('Choisir un fichier'), new File(['x'], 'test.exe'))
+    await userEvent.upload(screen.getByLabelText('Choisir un fichier'), new File(['x'], 'test.txt'))
     await userEvent.click(screen.getByRole('button', { name: 'Téléverser' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Format interdit')
+  })
+
+  it.each([
+    ['programme.EXE', 'text/plain', 'texte'],
+    ['image.svg', 'image/svg+xml', '<svg/>'],
+    ['document.txt', 'text/html', '<html/>'],
+    ['vide.txt', 'text/plain', ''],
+  ])('refuse dès la sélection %s (%s)', async (name, type, content) => {
+    show(<UploadPage />)
+    await userEvent.upload(screen.getByLabelText('Choisir un fichier'), new File([content], name, { type }))
+    expect(await screen.findByRole('alert')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Téléverser' })).toBeDisabled()
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  it('accepte exactement 1 Go et permet de remplacer un fichier refusé', async () => {
+    show(<UploadPage />)
+    const user = userEvent.setup()
+    await user.upload(screen.getByLabelText('Choisir un fichier'), new File(['x'], 'refuse.exe'))
+    expect(await screen.findByRole('alert')).toBeVisible()
+    const file = new File(['x'], 'limite.bin', { type: 'application/octet-stream' })
+    Object.defineProperty(file, 'size', { value: 1_000_000_000 })
+    await user.upload(screen.getByLabelText('Choisir un fichier'), file)
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Téléverser' })).toBeEnabled()
+    expect(request).not.toHaveBeenCalled()
   })
 })
 
@@ -138,6 +165,15 @@ describe('Partage', () => {
   it('explique un lien expiré', async () => {
     request.mockRejectedValue(new ApiError(410, 'Ce lien a expiré.'))
     showShare()
+    expect(await screen.findByRole('alert')).toHaveTextContent('Ce lien a expiré.')
+    expect(screen.queryByRole('link', { name: 'Télécharger' })).not.toBeInTheDocument()
+  })
+
+  it('réévalue un lien expiré depuis l’ouverture de la page avant de télécharger', async () => {
+    request.mockResolvedValueOnce(files[0]).mockRejectedValueOnce(new ApiError(410, 'Ce lien a expiré.'))
+    showShare()
+    await screen.findByText('actif.txt', { selector: 'strong' })
+    await userEvent.click(screen.getByRole('link', { name: 'Télécharger', exact: true }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Ce lien a expiré.')
     expect(screen.queryByRole('link', { name: 'Télécharger' })).not.toBeInTheDocument()
   })

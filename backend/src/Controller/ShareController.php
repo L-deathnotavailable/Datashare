@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Service\FileStorage;
+use Aws\Exception\AwsException;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\GoneHttpException;
+use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class ShareController
@@ -41,7 +43,14 @@ final class ShareController
     public function download(string $token, Connection $database, FileStorage $storage): StreamedResponse
     {
         $file = $this->find($token, $database);
-        $stream = $storage->read($file['storage_key']);
+        try {
+            $stream = $storage->read($file['storage_key']);
+        } catch (AwsException $exception) {
+            if ($exception->getStatusCode() === 404) {
+                throw new NotFoundHttpException('Le contenu de ce fichier est indisponible.');
+            }
+            throw new ServiceUnavailableHttpException(30, 'Le stockage est momentanément indisponible.');
+        }
         return new StreamedResponse(static function () use ($stream): void {
             try {
                 while (!$stream->eof()) {
@@ -52,6 +61,8 @@ final class ShareController
             }
         }, 200, [
             'Content-Type' => 'application/octet-stream',
+            'Content-Length' => (string) $file['size_bytes'],
+            'X-Accel-Buffering' => 'no',
             'Content-Disposition' => HeaderUtils::makeDisposition('attachment', $file['original_name'], 'download'),
         ]);
     }

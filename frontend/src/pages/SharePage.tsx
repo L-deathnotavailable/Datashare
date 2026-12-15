@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { MouseEvent } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
 import { apiRequest } from '../lib/api'
 import { useAuth } from '../auth/useAuth'
@@ -14,6 +15,7 @@ function ShareDetails({ token }: { token: string }) {
   const [days, setDays] = useState('1')
   const [message, setMessage] = useState('')
   const [saving, setSaving] = useState(false)
+  const [downloading, setDownloading] = useState(false)
   const fileId = state?.fileId
   async function saveExpiry() {
     if (saving) return
@@ -38,6 +40,19 @@ function ShareDetails({ token }: { token: string }) {
       setMessage('Lien copié.')
     } catch {
       setMessage('Sélectionnez le lien pour le copier.')
+    }
+  }
+  async function download(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault()
+    if (downloading) return
+    setDownloading(true)
+    try {
+      await apiRequest('/shares/' + token)
+      window.location.assign('/api/shares/' + token + '/download')
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Le téléchargement est indisponible.')
+    } finally {
+      setDownloading(false)
     }
   }
   const [file, setFile] = useState<{ originalName: string; sizeBytes: number; mimeType: string; expiresAt: string } | null>(null)
@@ -68,7 +83,7 @@ function ShareDetails({ token }: { token: string }) {
         <button className="upload-outline" disabled={saving} onClick={saveExpiry}>{saving ? 'Enregistrement…' : 'Prolonger'}</button>
       </div>}
       {message && <p role="status">{message}</p>}
-      <a className="upload-outline upload-submit share-download" href={'/api/shares/' + token + '/download'}>Télécharger</a>
+      <a className="upload-outline upload-submit share-download" href={'/api/shares/' + token + '/download'} onClick={download} aria-busy={downloading}>{downloading ? 'Vérification…' : 'Télécharger'}</a>
     </> : <p role="status">Chargement…</p>}
   </section>
 }

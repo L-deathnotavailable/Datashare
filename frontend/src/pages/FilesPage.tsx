@@ -66,7 +66,7 @@ export function FilesPage() {
     if (!accessToken) return
     const controller = new AbortController()
     apiRequest<StoredFile[]>('/files', { signal: controller.signal }, accessToken)
-      .then(setFiles)
+      .then((result) => { setFiles(result); setError('') })
       .catch((reason: Error) => {
         if (!controller.signal.aborted) setError(reason.message)
       })
@@ -113,7 +113,7 @@ export function FilesPage() {
                   </div>
                   <div className="files-actions">
                     {expired && <span className="files-details">{file.contentDeleted ? 'Ce fichier a expiré, il n’est plus stocké chez nous.' : 'Ce fichier a expiré, sa suppression est en cours.'}</span>}
-                    {!expired && <span className="files-details">{size.format(file.sizeBytes / 1000)} ko</span>}
+                    {!expired && <span className="files-details">{file.sizeBytes < 1000 ? file.sizeBytes + ' octets' : size.format(file.sizeBytes / 1000) + ' ko'}</span>}
                     {!expired && <button className="upload-outline" onClick={() => { setMessage(''); setSelected(file) }}>Supprimer<span className="visually-hidden"> {file.originalName}</span></button>}
                     {!expired && <Link className="upload-outline file-access" to={file.sharePath} state={{ fileId: file.id }}>Accéder <span aria-hidden="true">→</span><span className="visually-hidden"> à {file.originalName}</span></Link>}
                   </div>

@@ -105,6 +105,7 @@ final class FilesTest extends WebTestCase
         $this->client->request('GET', '/api/shares/'.$token.'/download');
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('attachment', $this->client->getResponse()->headers->get('Content-Disposition'));
+        self::assertSame((string) strlen('Contenu de test'), $this->client->getResponse()->headers->get('Content-Length'));
         self::assertSame('Contenu de test', $this->client->getInternalResponse()->getContent());
     }
 
@@ -124,6 +125,16 @@ final class FilesTest extends WebTestCase
         $this->client->jsonRequest('POST', '/api/files', [], $this->headers);
         self::assertResponseStatusCodeSame(415);
         self::assertSame(0, (int) self::getContainer()->get(Connection::class)->fetchOne('SELECT COUNT(*) FROM stored_file'));
+    }
+
+    public function testMissingStorageContentReturnsAnExplicitError(): void
+    {
+        $file = $this->upload();
+        self::assertResponseStatusCodeSame(201);
+        $this->s3->deleteObject(['Bucket' => 'datashare-tests', 'Key' => $file['id']]);
+        $this->client->request('GET', '/api/shares/'.basename($file['shareUrl']).'/download');
+        self::assertResponseStatusCodeSame(404);
+        self::assertSame('Le contenu de ce fichier est indisponible.', $this->json()['detail']);
     }
 
     public function testOwnerIsolationAndDeletion(): void
