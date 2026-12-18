@@ -16,6 +16,14 @@
 
 Les tests de fonctionnalité traversent le kernel Symfony. Les tests de fichiers utilisent réellement PostgreSQL et SeaweedFS et servent aussi de tests d'intégration. Les tests Vitest portent sur les composants et les fonctions JavaScript isolées. Les scénarios Playwright utilisent le navigateur et les services réels.
 
+## Un problème corrigé grâce aux tests
+
+Lors de la vérification du contrat OpenAPI généré par Symfony, les paramètres de chemin `id` et `token` manquaient dans Swagger. Par exemple, la route `GET /api/shares/{token}/download` a besoin du jeton de partage pour savoir quel fichier télécharger. Avec cette déclaration manquante, Swagger ne pouvait pas proposer le champ nécessaire pour tester la route via « Try it out ».
+
+Ce problème pouvait passer inaperçu lors d'un essai manuel depuis React. L'application construit elle-même l'URL à partir du lien de partage, donc un téléchargement réussi dans l'interface ne vérifie pas ce que Swagger expose.
+
+Le générateur OpenAPI a été corrigé pour reprendre les paramètres déclarés dans le fichier de configuration. Le test PHPUnit `testSwaggerDocumentsTheRequiredRouteParameters` appelle `/api/docs.jsonopenapi` et vérifie que le téléchargement expose un paramètre `token` obligatoire, que la suppression expose le paramètre `id` et que la route de prolongation expose l'opération `PATCH`. Si une modification du générateur ou de sa configuration fait disparaître l'un de ces éléments, le test échouera au prochain lancement de la suite. [Code du test](backend/tests/Functional/FilesTest.php) · [Rapport PHPUnit](doc/quality/phpunit-results.xml)
+
 ## Exécuter les vérifications
 
 Docker Desktop doit être démarré en mode conteneurs Linux. Depuis la racine, après modification du Dockerfile ou des dépendances :

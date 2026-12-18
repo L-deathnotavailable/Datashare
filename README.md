@@ -19,6 +19,7 @@ Depuis la racine du projet :
 Le script crée les secrets locaux si `.env` est absent, construit PHP, installe les dépendances, génère les clés JWT si elles sont absentes, applique les migrations et démarre les services. Il ne remplace pas les secrets existants et ne supprime aucun volume.
 
 - Application : http://localhost:8088
+- Interface interactive Swagger UI : http://localhost:8088/api/docs
 - API de disponibilité : http://localhost:8088/api/health
 - pgAdmin : http://localhost:5058
 
